@@ -19,14 +19,7 @@
       --muted: #8c857b;
       --border: rgba(212, 175, 55, 0.25);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
@@ -34,15 +27,12 @@
       padding: 20px 16px 105px;
       min-height: 100vh;
     }
-
-    /* En-tête Luxe */
     header {
       text-align: center;
       margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
-
     .logo-frame {
       width: 112px;
       height: 112px;
@@ -52,7 +42,6 @@
       background: linear-gradient(135deg, var(--gold-light), var(--gold), #7a5e14);
       box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22);
     }
-
     .logo-frame img {
       width: 100%;
       height: 100%;
@@ -60,7 +49,6 @@
       border-radius: 50%;
       background-color: #000;
     }
-
     header h1 {
       font-family: 'Cinzel', serif;
       font-size: 25px;
@@ -68,7 +56,6 @@
       color: var(--ivory);
       font-weight: 700;
     }
-
     header p {
       font-size: 11px;
       text-transform: uppercase;
@@ -76,15 +63,12 @@
       color: var(--gold);
       margin-top: 6px;
     }
-
-    /* Barre de liens Canal & Contact */
     .quick-links {
       display: flex;
       justify-content: center;
       gap: 10px;
       margin-top: 16px;
     }
-
     .link-pill {
       display: inline-flex;
       align-items: center;
@@ -98,16 +82,9 @@
       font-weight: 600;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      text-decoration: none;
       cursor: pointer;
     }
-
-    .link-pill:active {
-      background: var(--gold);
-      color: #090807;
-    }
-
-    /* Onglets Catégories */
+    .link-pill:active { background: var(--gold); color: #090807; }
     .tabs {
       display: flex;
       gap: 8px;
@@ -117,7 +94,6 @@
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
-
     .tab {
       background: transparent;
       border: 1px solid var(--border);
@@ -129,23 +105,18 @@
       text-transform: uppercase;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
-
     .tab.active {
       background: linear-gradient(135deg, var(--gold), #b59124);
       color: #090807;
       border-color: var(--gold);
       font-weight: 700;
     }
-
-    /* Grille Produits */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -155,11 +126,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .card-click {
-      cursor: pointer;
-    }
-
+    .card-click { cursor: pointer; }
     .card-visual {
       position: relative;
       height: 120px;
@@ -173,13 +140,7 @@
       border: 1px solid rgba(255, 255, 255, 0.04);
       overflow: hidden;
     }
-
-    .card-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .card-visual img { width: 100%; height: 100%; object-fit: cover; }
     .badge-gamme {
       position: absolute;
       top: 6px;
@@ -193,15 +154,12 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
     }
-
     .title {
       font-family: 'Cinzel', serif;
       font-size: 14px;
       font-weight: 600;
       color: var(--ivory);
-      letter-spacing: 0.5px;
     }
-
     .desc {
       font-size: 11px;
       color: var(--muted);
@@ -212,15 +170,12 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .price {
       font-size: 15px;
       font-weight: 700;
       color: var(--gold-light);
       margin-bottom: 12px;
     }
-
-    /* Boutons Minimalistes */
     .btn-add {
       width: 100%;
       padding: 10px;
@@ -234,12 +189,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .btn-add:active {
-      background: var(--gold);
-      color: #090807;
-    }
-
+    .btn-add:active { background: var(--gold); color: #090807; }
     .qty-bar {
       display: flex;
       align-items: center;
@@ -248,7 +198,6 @@
       border-radius: 4px;
       padding: 2px;
     }
-
     .qty-btn {
       width: 28px;
       height: 28px;
@@ -260,14 +209,7 @@
       font-size: 16px;
       cursor: pointer;
     }
-
-    .qty-num {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ivory);
-    }
-
-    /* Fenêtre Détail Produit (Modale) */
+    .qty-num { font-size: 13px; font-weight: 700; color: var(--ivory); }
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -277,32 +219,20 @@
       align-items: flex-end;
       z-index: 100;
     }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
+    .modal-overlay.open { display: flex; }
     .modal-box {
       width: 100%;
       background: var(--surface);
       border-top: 1px solid var(--gold);
       border-radius: 18px 18px 0 0;
       padding: 22px 20px 30px;
-      animation: slideUp 0.25s ease;
     }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
     }
-
     .modal-close {
       background: none;
       border: 1px solid var(--border);
@@ -313,7 +243,6 @@
       font-size: 16px;
       cursor: pointer;
     }
-
     .modal-visual {
       height: 180px;
       background: radial-gradient(circle, #211d18 0%, #0d0c0a 100%);
@@ -326,33 +255,10 @@
       margin-bottom: 16px;
       overflow: hidden;
     }
-
-    .modal-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .modal-title {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      color: var(--ivory);
-    }
-
-    .modal-price {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 6px 0 12px;
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
+    .modal-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 20px; color: var(--ivory); }
+    .modal-price { font-size: 18px; font-weight: 700; color: var(--gold); margin: 6px 0 12px; }
+    .modal-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
     .btn-gold-full {
       width: 100%;
       padding: 14px;
@@ -386,8 +292,7 @@
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="catalog"></div>
 
-  <!-- Fenêtre détail au clic sur un produit -->
-  <div class="modal-overlay" id="modal" onclick="fermerModal(event)">
+  <div class="modal-overlay" id="modal" onclick="fermerModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
         <span style="font-size:11px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase;" id="m-cat"></span>
@@ -408,11 +313,27 @@
     tg.setHeaderColor('#090807');
     tg.setBackgroundColor('#090807');
 
-    // ==========================================
-    // CONFIGURATION CANAL & CONTACT
-    // ==========================================
-    const CANAL_TELEGRAM = "BumpyStandard";
+    const LIEN_CANAL = "https://t.me";
     const CONTACT_COMMANDE = "BumpyStandard";
 
-    // ==========================================
-    // VOS CATÉGORIES / GAMMES DE PRODUITS
+    const categories = [
+      "Tout",
+      "Gamme Standard",
+      "Gamme Prestige",
+      "Éditions Limitées"
+    ];
+
+    const produits = [
+      { id: 1, cat: "Gamme Standard", nom: "Article Standard I", prix: 50, visuel: "✨", desc: "Description détaillée de votre premier article de la gamme Standard." },
+      { id: 2, cat: "Gamme Standard", nom: "Article Standard II", prix: 70, visuel: "🎩", desc: "Description détaillée du deuxième article de la gamme Standard." },
+      { id: 3, cat: "Gamme Prestige", nom: "Pièce Prestige", prix: 140, visuel: "👑", desc: "Sélection haut de gamme issue de la collection Prestige Bumpy Store." },
+      { id: 4, cat: "Éditions Limitées", nom: "Collector Gold", prix: 220, visuel: "🏆", desc: "Pièce exclusive en quantité très limitée, disponible sur réservation." }
+    ];
+
+    let categorieActive = "Tout";
+    const panier = {};
+
+    function ouvrirCanal() {
+      tg.openTelegramLink(LIEN_CANAL);
+    }
+
