@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BUMPY STORE</title>
+  <script src="https://telegram.org"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090807;
+      --surface: #13110e;
+      --surface-light: #1b1814;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --ivory: #f5f2eb;
+      --muted: #8c857b;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ivory);
+      padding: 20px 16px 105px;
+      min-height: 100vh;
+    }
+
+    /* En-tête Luxe */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-frame {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #7a5e14);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: #000;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 25px;
+      letter-spacing: 3.5px;
+      color: var(--ivory);
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    /* Barre de liens Canal & Contact */
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link-pill:active {
+      background: var(--gold);
+      color: #090807;
+    }
+
+    /* Onglets Catégories */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 22px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--gold), #b59124);
+      color: #090807;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Grille Produits */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-click {
+      cursor: pointer;
+    }
+
+    .card-visual {
+      position: relative;
+      height: 120px;
+      background: radial-gradient(circle, #211d18 0%, #0d0c0a 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-gamme {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(9, 8, 7, 0.85);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 9px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ivory);
+      letter-spacing: 0.5px;
+    }
+
+    .desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 5px 0 10px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    /* Boutons Minimalistes */
+    .btn-add {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:active {
+      background: var(--gold);
+      color: #090807;
+    }
+
+    .qty-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      color: #090807;
+      border: none;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    /* Fenêtre Détail Produit (Modale) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--gold);
+      border-radius: 18px 18px 0 0;
+      padding: 22px 20px 30px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-visual {
+      height: 180px;
+      background: radial-gradient(circle, #211d18 0%, #0d0c0a 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .modal-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--ivory);
+    }
+
+    .modal-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 6px 0 12px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-gold-full {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #090807;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-frame">
+      <img src="logo.png" alt="Bumpy Store" onerror="this.style.display='none'">
+    </div>
+    <h1>BUMPY STORE</h1>
+    <p>Maison & Sélection Exclusive</p>
+
+    <div class="quick-links">
+      <button class="link-pill" onclick="ouvrirCanal()">📢 Canal Officiel</button>
+      <button class="link-pill" onclick="contacterDirect()">✉️ @BumpyStandard</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="catalog"></div>
+
+  <!-- Fenêtre détail au clic sur un produit -->
+  <div class="modal-overlay" id="modal" onclick="fermerModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span style="font-size:11px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase;" id="m-cat"></span>
+        <button class="modal-close" onclick="fermerModal()">✕</button>
+      </div>
+      <div class="modal-visual" id="m-visual"></div>
+      <div class="modal-title" id="m-title"></div>
+      <div class="modal-price" id="m-price"></div>
+      <div class="modal-desc" id="m-desc"></div>
+      <button class="btn-gold-full" id="m-action">Ajouter au panier</button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#090807');
+    tg.setBackgroundColor('#090807');
+
+    // ==========================================
+    // CONFIGURATION CANAL & CONTACT
+    // ==========================================
+    const CANAL_TELEGRAM = "BumpyStandard";
+    const CONTACT_COMMANDE = "BumpyStandard";
+
+    // ==========================================
+    // VOS CATÉGORIES / GAMMES DE PRODUITS
